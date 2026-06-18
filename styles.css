@@ -933,6 +933,8 @@ body {
     flex-direction: column;
     width: 100%;
     order: 4;
+    flex: none;
+    justify-content: flex-start;
     background-color: rgba(20, 12, 8, 0.97);
     padding: 8px 0;
     margin-top: 8px;
@@ -942,7 +944,7 @@ body {
     display: block;
     padding: 14px 24px;
     font-size: 15px;
-    color: #fff;
+    color: var(--color-blanco);
   }
 
   .menu_toggle:checked ~ .navbar_links {
