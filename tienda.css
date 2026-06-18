@@ -189,7 +189,7 @@
   padding: 10px 20px;
   border-radius: 20px;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: backgound-color 0.2s ease;
   width: fit-content;
 }
 
