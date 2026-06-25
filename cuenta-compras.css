@@ -1,0 +1,48 @@
+.cuenta_compras {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cuenta_compra_card {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.cuenta_compra_img {
+  width: 160px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.cuenta_compra_info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cuenta_compra_titulo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-naranja);
+}
+
+.cuenta_compra_texto {
+  font-size: 14px;
+  color: var(--color-negro);
+  line-height: 1.6;
+}
+
+.cuenta_compra_precio {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-negro);
+}

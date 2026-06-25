@@ -1,0 +1,284 @@
+/****** CARRITO *******/
+.carrito {
+  padding: 140px 48px 60px;
+  background-color: var(--color-blanco);
+}
+
+.carrito_container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/******* PROGRESO *******/
+.carrito_progreso {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.carrito_paso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.4;
+}
+
+.carrito_paso.activo {
+  opacity: 1;
+}
+
+.carrito_paso_numero {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-detalles);
+  color: var(--color-primario-oscuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.carrito_paso.activo .carrito_paso_numero {
+  background-color: var(--color-naranja);
+  color: #fff;
+}
+
+.carrito_paso_nombre {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-negro);
+}
+
+.carrito_paso_linea {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-detalles);
+  margin: 0 16px;
+}
+
+/******* CONTENIDO *******/
+.carrito_contenido {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/******* FORMULARIO *******/
+.carrito_formulario {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.carrito_titulo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-primario-oscuro);
+  margin-bottom: 8px;
+}
+
+.carrito_grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.carrito_grupo label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-primario);
+}
+
+.carrito_grupo input {
+  width: 100%;
+  border: none;
+  background-color: #F4ECE7;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-negro);
+}
+
+
+.carrito_grupo input:focus {
+  outline: 2px solid var(--color-detalles);
+}
+
+.carrito_botones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.carrito_btn_volver {
+  font-size: 13px;
+  color: var(--color-primario);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.carrito_btn_continuar {
+  background-color: var(--color-naranja);
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 32px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  font-family: 'Epilogue', sans-serif;
+  border: none;
+}
+
+.carrito_btn_continuar:hover {
+  background-color: var(--color-primario);
+}
+
+/******* RESUMEN *******/
+.carrito_resumen {
+  width: 320px;
+  flex-shrink: 0;
+  background-color: #F4ECE7;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.carrito_resumen_titulo {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-primario-oscuro);
+}
+
+.carrito_resumen_producto {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.carrito_resumen_img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.carrito_resumen_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.carrito_resumen_nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-naranja);
+}
+
+.carrito_resumen_precio {
+  font-size: 14px;
+  color: var(--color-negro);
+}
+
+.carrito_resumen_total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--color-detalles);
+  padding-top: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-negro);
+}
+
+.carrito_paso.completado {
+  opacity: 1;
+}
+
+.carrito_paso.completado .carrito_paso_numero {
+  background-color: var(--color-verde);
+  color: #fff;
+}
+
+.carrito_paso_linea.activa {
+  background-color: var(--color-naranja);
+}
+
+.carrito_fila_pago {
+  display: flex;
+  gap: 16px;
+}
+
+.carrito_fila_pago .carrito_grupo {
+  flex: 1;
+}
+
+.carrito_confirmacion {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+}
+
+.carrito_confirmacion_titulo {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-primario-oscuro);
+}
+
+.carrito_confirmacion_texto {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-negro);
+  max-width: 480px;
+}
+
+.carrito_confirmacion .carrito_btn_continuar {
+  width: fit-content;
+}
+
+.carrito_formulario,
+.carrito_grupo {
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .carrito {
+    padding: 130px 24px 40px;
+  }
+}
+
+  .carrito_contenido {
+    flex-direction: column;
+  }
+
+  .carrito_resumen {
+    width: 100%;
+  }
+
+  .carrito_grupo input {
+    width: 100%;
+  }
+
+  .carrito_fila_pago {
+    flex-direction: column;
+  }

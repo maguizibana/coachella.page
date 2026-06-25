@@ -12,18 +12,6 @@
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="aos.css">
 </head>
-
-<script src="aos.js"></script>
-<script>
-  window.addEventListener('load', function() {
-    AOS.init({
-      duration: 600,
-      once: true,
-      offset: 100
-    });
-  });
-</script>
-
 <body>
 
   <!-- NAVBAR -->
@@ -46,17 +34,35 @@
       <li><a href="index.html#contacto">Contacto</a></li>
       <li><a href="tienda.html">Tienda</a></li>
     </ul>
-    <div class="navbar_cta">
-      <a href="carrito.html" class="navbar_cta_boton">
-        <img src="img/icono-carrito.svg" alt="Carrito" />
+    <div class="navbar_acciones">
+      <a href="cuenta.html" class="navbar_usuario">
+        <img src="img/icono-usuario.svg" alt="Mi cuenta" />
       </a>
+      <div class="navbar_cta" id="btn_carrito">
+        <a class="navbar_cta_boton">
+          <img src="img/icono-carrito.svg" alt="Carrito" />
+        </a>
+      </div>
     </div>
   </nav>
+
+  <!-- PANEL CARRITO -->
+  <div class="carrito_panel" id="carrito_panel">
+    <div class="carrito_panel_header">
+      <span class="carrito_panel_titulo">Carrito</span>
+      <button class="carrito_panel_cerrar" id="cerrar_carrito">✕</button>
+    </div>
+    <div class="carrito_panel_vacio">
+      <p>Aún no hay productos añadidos.</p>
+      <a href="tienda.html" class="carrito_panel_cta">Ir a la tienda</a>
+    </div>
+  </div>
+  <div class="carrito_overlay" id="carrito_overlay"></div>
 
   <!-- HERO -->
   <section class="tienda_hero">
     <div class="tienda_hero_contenido">
-      <h1 class="tienda_hero_titulo" data-aos="fade-up" >Tienda</h1>
+      <h1 class="tienda_hero_titulo" data-aos="fade-up">Tienda</h1>
     </div>
   </section>
 
@@ -64,12 +70,10 @@
   <section class="tienda_productos">
     <div class="tienda_container">
 
-      <!-- RADIO BUTTONS OCULTOS -->
       <input type="radio" name="tab" id="tab_pases" class="tab_input" checked />
       <input type="radio" name="tab" id="tab_transporte" class="tab_input" />
       <input type="radio" name="tab" id="tab_estadia" class="tab_input" />
 
-      <!-- TABS -->
       <div class="tienda_tabs" data-aos="fade-up">
         <label for="tab_pases" class="tienda_tab">Pases</label>
         <label for="tab_transporte" class="tienda_tab">Transporte</label>
@@ -79,7 +83,6 @@
       <!-- CONTENIDO PASES -->
       <div class="tab_contenido" id="contenido_pases">
         <div class="tienda_cards" data-aos="fade-up">
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/pase-ga.jpg" alt="Admisión general" />
@@ -87,10 +90,9 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">Admisión general</h3>
               <p class="tienda_card_texto">Permite la entrada al recinto los tres días. Los titulares del pase GA pueden visitar las áreas de acampada de GA.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_pases">Ver detalles</a>
+              <a href="detalle-ga.html" class="tienda_card_cta tienda_cta_pases">Ver detalles</a>
             </div>
           </div>
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/pase-shuttle.jpg" alt="GA + Shuttle" />
@@ -98,10 +100,9 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">GA + Shuttle</h3>
               <p class="tienda_card_texto">Permite la entrada al lugar e incluye Coachella Shuttle Pass. Los titulares pueden visitar áreas de acampada de GA.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_pases">Ver detalles</a>
+              <a href="detalle-shuttle.html" class="tienda_card_cta tienda_cta_pases">Ver detalles</a>
             </div>
           </div>
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/pase-vip.jpg" alt="Pases VIP" />
@@ -109,17 +110,15 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">Pases VIP</h3>
               <p class="tienda_card_texto">Permite la entrada al lugar y a las zonas VIP durante todo el fin de semana. Pueden visitar áreas de acampada de GA.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_pases">Ver detalles</a>
+              <a href="detalle-vip.html" class="tienda_card_cta tienda_cta_pases">Ver detalles</a>
             </div>
           </div>
-
         </div>
       </div>
 
       <!-- CONTENIDO TRANSPORTE -->
       <div class="tab_contenido" id="contenido_transporte">
         <div class="tienda_cards" data-aos="fade-up">
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/shuttle.jpg" alt="Coachella Shuttle" />
@@ -127,10 +126,9 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">Coachella Shuttle</h3>
               <p class="tienda_card_texto">Omita el viaje y la molestia del estacionamiento. Viaja hacia/desde el festival con comodidad y facilidad.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_transporte">Ver detalles</a>
+              <a href="detalle-coachella-shuttle.html" class="tienda_card_cta tienda_cta_transporte">Ver detalles</a>
             </div>
           </div>
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/camping-parking.jpg" alt="Camping Companion Parking" />
@@ -138,10 +136,9 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">Camping Companion Parking</h3>
               <p class="tienda_card_texto">Aparcamiento adicional de fin de semana para campistas.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_transporte">Ver detalles</a>
+              <a href="detalle-camping-parking.html" class="tienda_card_cta tienda_cta_transporte">Ver detalles</a>
             </div>
           </div>
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/preferred-parking.jpg" alt="Preferred Parking" />
@@ -149,17 +146,15 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">Preferred Parking</h3>
               <p class="tienda_card_texto">Estacione y entre en el lugar a través de la entrada norte. Bueno para todo el fin de semana.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_transporte">Ver detalles</a>
+              <a href="detalle-preferred-parking.html" class="tienda_card_cta tienda_cta_transporte">Ver detalles</a>
             </div>
           </div>
-
         </div>
       </div>
 
       <!-- CONTENIDO ESTADÍA -->
       <div class="tab_contenido" id="contenido_estadia">
         <div class="tienda_cards" data-aos="fade-up">
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/camping-front.jpg" alt="Preferred Front Row Car Camping" />
@@ -167,10 +162,9 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">Preferred Front Row Car Camping</h3>
               <p class="tienda_card_texto">La mejor ubicación de camping con acceso directo al festival.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_estadia">Ver detalles</a>
+              <a href="detalle-front-camping.html" class="tienda_card_cta tienda_cta_estadia">Ver detalles</a>
             </div>
           </div>
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/powered-camping.jpg" alt="Powered Car Camping" />
@@ -178,10 +172,9 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">Powered Car Camping</h3>
               <p class="tienda_card_texto">Camping con electricidad disponible para tu comodidad.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_estadia">Ver detalles</a>
+              <a href="detalle-powered-camping.html" class="tienda_card_cta tienda_cta_estadia">Ver detalles</a>
             </div>
           </div>
-
           <div class="tienda_card">
             <div class="tienda_card_img">
               <img src="img/la-campana.jpg" alt="La Campana Tent Camping 2 Person" />
@@ -189,10 +182,9 @@
             <div class="tienda_card_info">
               <h3 class="tienda_card_titulo">La Campana Tent Camping 2 Person</h3>
               <p class="tienda_card_texto">Carpa premium para dos personas con todas las comodidades incluidas.</p>
-              <a href="detalle.html" class="tienda_card_cta tienda_cta_estadia">Ver detalles</a>
+              <a href="detalle-la-campana.html" class="tienda_card_cta tienda_cta_estadia">Ver detalles</a>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -216,6 +208,39 @@
       © 2026 Coachella Valley Music and Arts Festival. Todos los derechos reservados.
     </p>
   </footer>
+
+  <script src="aos.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      AOS.init({
+        duration: 600,
+        once: true,
+        offset: 100
+      });
+    });
+  </script>
+
+  <script>
+    const btnCarrito = document.getElementById('btn_carrito');
+    const panel = document.getElementById('carrito_panel');
+    const overlay = document.getElementById('carrito_overlay');
+    const cerrar = document.getElementById('cerrar_carrito');
+
+    btnCarrito.addEventListener('click', () => {
+      panel.classList.add('abierto');
+      overlay.classList.add('activo');
+    });
+
+    cerrar.addEventListener('click', () => {
+      panel.classList.remove('abierto');
+      overlay.classList.remove('activo');
+    });
+
+    overlay.addEventListener('click', () => {
+      panel.classList.remove('abierto');
+      overlay.classList.remove('activo');
+    });
+  </script>
 
 </body>
 </html>

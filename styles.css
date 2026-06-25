@@ -1,10 +1,9 @@
-/* RESET*/
+/******* RESET & BASE ******/
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
 
 :root {
   --color-blanco: #FFF8F4;
@@ -21,12 +20,19 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   font-family: 'Epilogue', sans-serif;
   background-color: var(--color-blanco);
   color: var(--color-negro);
 }
 
-/**************NAVBAR**************/
+main {
+  flex: 1;
+}
+
+/******* NAVBAR *******/
 .navbar {
   position: fixed;
   top: 0;
@@ -45,6 +51,12 @@ body {
   flex: 1;
 }
 
+.navbar_logo img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
 .navbar_links {
   display: flex;
   flex: 2;
@@ -52,29 +64,6 @@ body {
   list-style: none;
   text-transform: uppercase;
   justify-content: center;
-}
-
-.navbar_cta {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-  background-color: transparent;
-  padding: 0;
-}
-
-.navbar_cta_boton {
-  background-color: var(--color-naranja);
-  padding: 12px 24px;
-  border-radius: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.navbar_logo img {
-  height: 32px;
-  width: auto;
-  display: block;
 }
 
 .navbar_links a {
@@ -90,7 +79,48 @@ body {
   color: var(--color-primario);
 }
 
+.navbar_acciones {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
 
+.navbar_usuario {
+  background-color: var(--color-naranja);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.navbar_usuario img {
+  width: 22px;
+  height: 22px;
+}
+
+.navbar_cta {
+  background-color: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.navbar_cta_boton {
+  background-color: var(--color-naranja);
+  padding: 12px 14px;
+  border-radius: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.navbar_cta_boton img,
 .navbar_cta img {
   width: 22px;
   height: 22px;
@@ -115,9 +145,84 @@ body {
   border-radius: 2px;
 }
 
+/******* PANEL CARRITO *******/
+.carrito_panel {
+  position: fixed;
+  top: 0;
+  right: -360px;
+  width: 360px;
+  height: 100vh;
+  background-color: var(--color-blanco);
+  z-index: 2000;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: right 0.3s ease;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+}
 
+.carrito_panel.abierto {
+  right: 0;
+}
 
-/**************HERO**************/
+.carrito_panel_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.carrito_panel_titulo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-naranja);
+}
+
+.carrito_panel_cerrar {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--color-negro);
+}
+
+.carrito_panel_vacio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--color-negro);
+}
+
+.carrito_panel_cta {
+  background-color: var(--color-naranja);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 32px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.carrito_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 1999;
+  display: none;
+}
+
+.carrito_overlay.activo {
+  display: block;
+}
+
+/******* HERO *******/
 .hero {
   position: relative;
   width: 100%;
@@ -201,9 +306,7 @@ body {
   transform: translateY(-2px);
 }
 
-
-/**************ANTETITULOS**************/
-
+/******* ANTETITULOS Y TITULOS *******/
 .antetitulos {
   font-size: 14px;
   font-weight: 600;
@@ -212,8 +315,6 @@ body {
   color: var(--color-naranja);
   display: block;
 }
-
-/**************TITULOS**************/
 
 .titulos {
   font-size: 48px;
@@ -224,11 +325,7 @@ body {
   display: inline-block;
 }
 
-
-/**************SOBRE**************/
-
-/*CARDS*/
-
+/******* SOBRE *******/
 .sobre {
   background-color: var(--color-blanco);
   padding: 140px 48px;
@@ -254,7 +351,6 @@ body {
   flex-direction: column;
   gap: 12px;
 }
-
 
 .sobre_descripcion {
   max-width: 420px;
@@ -340,8 +436,7 @@ body {
   color: rgba(255, 255, 255, 0.8);
 }
 
-
-/**************ARTISTAS**************/
+/******* ARTISTAS *******/
 .artistas {
   padding: 0px 48px;
   background-color: var(--color-blanco);
@@ -377,47 +472,20 @@ body {
   gap: 20px;
 }
 
-.card_viernes {
-  background-color: #e1cfc3a6;
-}
-.card_viernes .artistas_dia {
-  background-color: var(--color-primario-oscuro);
-}
-.card_viernes .artistas_headliner {
-  color: var(--color-primario-oscuro);
-}
-.card_viernes .artistas_lista {
-  color: var(--color-primario-oscuro);
-}
+.card_viernes { background-color: #e1cfc3a6; }
+.card_viernes .artistas_dia { background-color: var(--color-primario-oscuro); }
+.card_viernes .artistas_headliner { color: var(--color-primario-oscuro); }
+.card_viernes .artistas_lista { color: var(--color-primario-oscuro); }
 
+.card_sabado { background-color: #cfdcce91; }
+.card_sabado .artistas_dia { background-color: var(--color-verde); }
+.card_sabado .artistas_headliner { color: var(--color-verde); }
+.card_sabado .artistas_lista { color: var(--color-verde); }
 
-.card_sabado {
-  background-color: #cfdcce91;
-}
-.card_sabado .artistas_dia {
-  background-color: var(--color-verde);
-}
-.card_sabado .artistas_headliner {
-  color: var(--color-verde);
-}
-.card_sabado .artistas_lista {
-  color: var(--color-verde);
-}
-
-
-.card_domingo {
-  background-color: #ffe2d077;
-}
-.card_domingo .artistas_dia {
-  background-color: var(--color-naranja);
-}
-.card_domingo .artistas_headliner {
-  color: var(--color-naranja);
-}
-.card_domingo .artistas_lista {
-  color: var(--color-naranja);
-}
-
+.card_domingo { background-color: #ffe2d077; }
+.card_domingo .artistas_dia { background-color: var(--color-naranja); }
+.card_domingo .artistas_headliner { color: var(--color-naranja); }
+.card_domingo .artistas_lista { color: var(--color-naranja); }
 
 .artistas_card_header {
   display: flex;
@@ -442,15 +510,14 @@ body {
   color: var(--color-negro);
 }
 
-.lista_1 { font-size: 1.6em}
-.lista_2 { font-size: 1.4em}
-.lista_3 { font-size: 1.2em}
-.lista_4 { font-size: 1.1em }
-.lista_5 { font-size: 1em}
-.lista_6 { font-size: 0.8em;}
+.lista_1 { font-size: 1.6em; }
+.lista_2 { font-size: 1.4em; }
+.lista_3 { font-size: 1.2em; }
+.lista_4 { font-size: 1.1em; }
+.lista_5 { font-size: 1em; }
+.lista_6 { font-size: 0.8em; }
 
-
-/***************ENTRADAS***************/
+/******* ENTRADAS *******/
 .entradas {
   padding: 100px 48px;
   background-color: var(--color-blanco);
@@ -542,24 +609,14 @@ body {
   padding: 10px 20px;
   border-radius: 20px;
   text-decoration: none;
-  transition: backgound-color 0.2s ease;
   width: fit-content;
 }
 
-.card_pases {
-  background-color: var(--color-naranja);
-}
+.card_pases { background-color: var(--color-naranja); }
+.card_transporte { background-color: var(--color-primario-oscuro); }
+.card_estadia { background-color: var(--color-verde); }
 
-.card_transporte {
-  background-color: var(--color-primario-oscuro);
-}
-
-.card_estadia {
-  background-color: var(--color-verde);
-}
-
-
-/******TRANSPORTE*******/
+/******* TRANSPORTE *******/
 .transporte {
   width: 100%;
   background-color: #F4ECE7;
@@ -617,15 +674,9 @@ body {
   height: 24px;
 }
 
-.opcion_auto .transporte_icono {
-  background-color: #DDCCBF;
-}
-.opcion_shuttle .transporte_icono {
-  background-color: #CBD9CA;
-}
-.opcion_rideshare .transporte_icono {
-  background-color: #FBDFCC;
-}
+.opcion_auto .transporte_icono { background-color: #DDCCBF; }
+.opcion_shuttle .transporte_icono { background-color: #CBD9CA; }
+.opcion_rideshare .transporte_icono { background-color: #FBDFCC; }
 
 .transporte_opcion_titulo {
   font-size: 16px;
@@ -658,7 +709,7 @@ body {
   font-size: 12px;
 }
 
-/**************FAQ**************/
+/****** FAQ ******/
 .faq {
   padding: 100px 48px;
   background-color: var(--color-blanco);
@@ -727,9 +778,7 @@ body {
   color: #3a3a3a;
   opacity: 0;
   transform: translateY(-6px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .faq_item[open] .faq_respuesta {
@@ -737,19 +786,16 @@ body {
   transform: translateY(0);
 }
 
-
-/**************CONTACTO**************/
+/******* CONTACTO ******/
 .contacto {
   padding: 100px 48px;
   background-color: #F4ECE7;
 }
 
-
 .contacto_container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 88px;
-
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -790,7 +836,6 @@ body {
   width: 20px;
   height: 20px;
 }
-
 
 .contacto_formulario {
   flex: 1;
@@ -841,7 +886,7 @@ body {
 }
 
 .contacto_boton {
-  font-family: epilogue;
+  font-family: 'Epilogue', sans-serif;
   align-self: flex-start;
   border: none;
   margin-top: 12px;
@@ -854,17 +899,17 @@ body {
   color: var(--color-primario-oscuro);
   padding: 16px 40px;
   border-radius: 32px;
+  cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .contacto_boton:hover {
- color: var(--color-blanco);
+  color: var(--color-blanco);
   background-color: var(--color-primario);
   transform: translateY(-2px);
 }
 
-
-/**************FOOTER**************/
+/******* FOOTER *******/
 .footer {
   background-color: #171313;
   padding: 56px 24px 40px;
@@ -904,9 +949,11 @@ body {
 }
 
 
+/******** RESPONSIVE ********/
+
 @media (max-width: 1100px) {
 
-  /****** NAVBAR ******/
+  /* NAVBAR */
   .navbar {
     padding: 16px 24px;
     flex-wrap: wrap;
@@ -918,14 +965,15 @@ body {
     flex: 1;
   }
 
-  .navbar_cta {
+  .navbar_acciones {
     order: 2;
+    flex: 0;
   }
 
   .navbar_hamburguesa {
     display: flex;
     order: 3;
-    margin-left: 16px;
+    margin-left: 8px;
   }
 
   .navbar_links {
@@ -951,7 +999,7 @@ body {
     display: flex;
   }
 
-  /****** HERO ******/
+  /******** HERO ********/
   .hero {
     height: 800px;
     min-height: 400px;
@@ -962,7 +1010,7 @@ body {
     letter-spacing: 2px;
   }
 
-  /****** SOBRE *******/
+  /******** SOBRE ********/
   .sobre {
     padding: 80px 24px;
   }
@@ -982,7 +1030,7 @@ body {
     height: 300px;
   }
 
-  /* ARTISTAS */
+  /******** ARTISTAS ********/
   .artistas {
     padding: 60px 24px;
   }
@@ -998,7 +1046,7 @@ body {
   .lista_5 { font-size: 0.8em; }
   .lista_6 { font-size: 0.75em; }
 
-  /* ENTRADAS */
+  /******** ENTRADAS ********/
   .entradas {
     padding: 60px 0px 60px 24px;
     overflow: visible;
@@ -1029,7 +1077,7 @@ body {
     height: 360px;
   }
 
-  /******* TRANSPORTE *******/
+  /******** TRANSPORTE ********/
   .transporte {
     margin-top: 60px;
   }
@@ -1048,7 +1096,7 @@ body {
     height: 280px;
   }
 
-  /****** FAQ ******/
+  /******** FAQ ********/
   .faq {
     padding: 60px 24px;
   }
@@ -1061,7 +1109,7 @@ body {
     font-size: 15px;
   }
 
-  /****** CONTACTO ******/
+  /******** CONTACTO ********/
   .contacto {
     padding: 60px 24px;
   }
@@ -1085,11 +1133,12 @@ body {
   }
 
   .contacto_formulario {
-  width: 100%;
-}
+    width: 100%;
+  }
 
-.contacto_grupo input,
-.contacto_grupo textarea {
-  width: 100%;
-}
+  .contacto_grupo input,
+  .contacto_grupo textarea {
+    width: 100%;
+  }
+
 }

@@ -7,8 +7,8 @@
 .tienda_hero {
   position: relative;
   width: 100%;
-  height: 50vh;
-  min-height: 300px;
+  height: 60vh;
+  min-height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,6 +17,7 @@
   background-size: cover;
   background-position: center;
 }
+
 
 .tienda_hero::before {
   content: '';
@@ -42,7 +43,7 @@
   background-color: var(--color-blanco);
 }
 
-/* TABS */
+/****** TABS *******/
 .tab_input {
   display: none;
 }
@@ -86,7 +87,7 @@
   color: var(--color-verde);
 }
 
-/* TAB ACTIVO PASES */
+/******* TAB ACTIVO PASES *******/
 #tab_pases:checked ~ .tienda_tabs label[for="tab_pases"] {
   background-color: var(--color-naranja);
   border-color: var(--color-naranja);
@@ -100,7 +101,7 @@
   color: #fff;
 }
 
-/* TAB ACTIVO ESTADÍA */
+/******* TAB ACTIVO ESTADÍA *******/
 #tab_estadia:checked ~ .tienda_tabs label[for="tab_estadia"] {
   background-color: var(--color-verde);
   border-color: var(--color-verde);
@@ -119,7 +120,7 @@
   color: var(--color-verde);
 }
 
-/* CONTENIDO TABS */
+/******* CONTENIDO TABS *******/
 .tab_contenido {
   display: none;
 }

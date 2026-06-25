@@ -1,0 +1,126 @@
+body {
+  font-family: 'Epilogue', sans-serif;
+  background-color: var(--color-blanco);
+  color: var(--color-negro);
+}
+
+/****** CUENTA ******/
+.cuenta {
+  padding: 0px 48px 60px;
+  background-color: var(--color-blanco);
+}
+
+.cuenta_container {
+  max-width: 800px;
+  width: 100%;
+  margin: 300px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cuenta_titulo {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--color-primario-oscuro);
+  padding-bottom: 14px;
+  margin-bottom: 64px;
+  border-bottom: 4px solid var(--color-detalles);
+  display: inline-block;
+}
+
+.cuenta_vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.cuenta_mensaje {
+  font-size: 16px;
+  color: var(--color-negro);
+}
+
+.cuenta_cta {
+  background-color: var(--color-naranja);
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 32px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cuenta_compras {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cuenta_compra_card {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.cuenta_compra_img {
+  width: 160px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.cuenta_compra_info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cuenta_compra_titulo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-naranja);
+}
+
+.cuenta_compra_texto {
+  font-size: 14px;
+  color: var(--color-negro);
+  line-height: 1.6;
+}
+
+.cuenta_compra_precio {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-negro);
+}
+
+@media (max-width: 1100px) {
+
+  .cuenta {
+    padding: 0px 24px 0px;
+  }
+
+  .cuenta_titulo {
+    text-align: center;
+  }
+
+  .cuenta_compra_card {
+    flex-direction: column;
+  }
+
+  .cuenta_compra_img {
+    width: 100%;
+    height: 200px;
+  }
+
+}

@@ -1,0 +1,163 @@
+/******** HERO DETALLE ********/
+.detalle_hero {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 55vh;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('img/hero-tienda.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.detalle_hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 5, 2, 0.45);
+}
+
+.detalle_hero_contenido {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.detalle_breadcrumb {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 1px;
+}
+
+.detalle_breadcrumb a {
+  color: var(--color-naranja);
+  text-decoration: none;
+}
+
+.detalle_hero_titulo {
+  font-size: clamp(48px, 8vw, 100px);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+/******** DETALLE ********/
+.detalle {
+  padding: 80px 48px 60px;
+  background-color: var(--color-blanco);
+}
+
+.detalle_container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+.detalle_img {
+  flex: 1;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.detalle_img img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.detalle_info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detalle_titulo {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-naranja);
+}
+
+.detalle_precio {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-negro);
+}
+
+.detalle_texto {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-negro);
+}
+
+.detalle_cta {
+  display: inline-block;
+  background-color: var(--color-naranja);
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 32px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  transition: background-color 0.2s ease;
+}
+
+.detalle_cta:hover {
+  background-color: var(--color-primario);
+}
+
+.detalle_titulo_pases { color: var(--color-naranja); }
+.detalle_titulo_transporte { color: var(--color-primario-oscuro); }
+.detalle_titulo_estadia { color: var(--color-verde); }
+
+.detalle_cta_pases { background-color: var(--color-naranja); }
+.detalle_cta_transporte { background-color: var(--color-primario-oscuro); }
+.detalle_cta_estadia { background-color: var(--color-verde); }
+
+.detalle_texto ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detalle_texto li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-negro);
+}
+
+.detalle_texto p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-negro);
+}
+
+
+/******** RESPONSIVE ********/
+@media (max-width: 1100px) {
+  .detalle {
+    padding: 60px 24px 40px;
+  }
+
+  .detalle_container {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .detalle_img img {
+    height: 260px;
+  }
+}
